@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import CharactersGrid from '@/app/components/CharactersGrid';
 
-const API_URL = ``;
+const API_URL = `https://rickandmortyapi.com/api/character`;
 
 function PortalLoader() {
   return (
@@ -28,17 +28,18 @@ export default function CharactersGridContainer() {
   useEffect(() => {
     const fetchCharacters = async () => {
       try {
+        const response= await axios.get(API_URL);
+        setCharacters(response.data.results)
+        
+        setLoading(false);
       } catch (error) {
         console.error('Error al obtener los personajes:', error);
         setError(true);
       }
-
-      
     };
 
     fetchCharacters();
   }, []);
-
   return (
     <div>
       {loading && <PortalLoader />}
@@ -48,6 +49,9 @@ export default function CharactersGridContainer() {
         </p>
       )}
       {/* Mostrar grilla CharactersGrid si no hay error y no está en loading, pasando las props: characters y loading (importante!) */}
+
+      <CharactersGrid characters={characters} loading={loading}/>
+
     </div>
   );
 }

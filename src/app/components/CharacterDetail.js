@@ -37,13 +37,15 @@ export default function CharacterDetail({ id }) {
   const [error, setError] = useState(false);
 
   const API_URL = ``;
-
   // PUNTO 1: FETCH DEL DETALLE
   // Consultar con Axios el personaje seleccionado y obtener la información
   // completa de sus episodios mediante la función obtenerEpisodios.
   useEffect(() => {
     const fetchCharacterDetail = async () => {
       try {
+        const response=await axios.get(`https://rickandmortyapi.com/api/character/${id}`);
+        setCharacterDetail(response.data)
+        setLoading(false);
       } catch (error) {
         console.error('Error al obtener el personaje:', error);
         setError(true);
@@ -54,6 +56,8 @@ export default function CharacterDetail({ id }) {
     fetchCharacterDetail();
   }, [id]);
 
+
+  
   if (loading) return <DetailLoader />;
 
   if (error || !characterDetail) {
@@ -63,7 +67,7 @@ export default function CharacterDetail({ id }) {
       </p>
     );
   }
-
+  
   // PUNTO 3: PÁGINA DE PERSONAJE
   // Mostrar los datos solicitados del personaje y una EpisodeCard
   // por cada episodio en el que aparece.
